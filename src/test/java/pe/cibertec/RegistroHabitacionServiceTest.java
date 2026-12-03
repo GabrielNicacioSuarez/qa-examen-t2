@@ -27,5 +27,14 @@ class RegistroHabitacionServiceTest {
         assertEquals("Ingrese una habitacion valida", resultado);
     }
 
+    @Test
+    void nombreClienteCorto_debeMostrarMensajeDeCuatroCaracteres(){
+        Clock clock = Clock.systemDefaultZone();
+        RegistroHabitacionService service = new RegistroHabitacionService(clock);
+
+        String resultado = service.registrar("150","Ana", LocalDate.of(2030, 1 ,1));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
+
 
 }
