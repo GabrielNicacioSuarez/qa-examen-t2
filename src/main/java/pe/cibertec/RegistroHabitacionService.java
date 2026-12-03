@@ -8,6 +8,7 @@ public class RegistroHabitacionService {
     static final  String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos solicitados";
     static final  String MSG_HABITACION_INVALIDA = "Ingrese una habitacion valida";
     static final  String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+    static final  String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
 
     private final Clock clock;
 
@@ -24,6 +25,9 @@ public class RegistroHabitacionService {
         }
         if(!esNombreValido(cliente)){
             return MSG_NOMBRE_INVALIDO;
+        }
+        if (!fecha.isAfter(LocalDate.now(clock))){
+            return MSG_FECHA_INVALIDA;
         }
         return null;
     }
