@@ -22,7 +22,7 @@ public class RegistroHabitacionService {
         if (!esHabitacionValida(habitacion)) {
             return MSG_HABITACION_INVALIDA;
         }
-        if(!cliente.matches("\\p{L}{4,}}")){
+        if(!esNombreValido(cliente)){
             return MSG_NOMBRE_INVALIDO;
         }
         return null;
@@ -38,5 +38,9 @@ public class RegistroHabitacionService {
 
     private boolean esHabitacionValida(String habitacion) {
         return habitacion.matches("[123][0-9]{2}");
+    }
+
+    private boolean esNombreValido(String cliente) {
+        return cliente.matches("\\p{L}{4,}");
     }
 }
