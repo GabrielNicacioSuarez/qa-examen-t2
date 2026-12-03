@@ -7,6 +7,7 @@ public class RegistroHabitacionService {
 
     static final  String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos solicitados";
     static final  String MSG_HABITACION_INVALIDA = "Ingrese una habitacion valida";
+    static final  String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
 
     private final Clock clock;
 
@@ -20,6 +21,9 @@ public class RegistroHabitacionService {
         }
         if (!esHabitacionValida(habitacion)) {
             return MSG_HABITACION_INVALIDA;
+        }
+        if(!cliente.matches("\\p{L}{4,}}")){
+            return MSG_NOMBRE_INVALIDO;
         }
         return null;
     }
