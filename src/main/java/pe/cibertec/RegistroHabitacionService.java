@@ -26,7 +26,7 @@ public class RegistroHabitacionService {
         if(!esNombreValido(cliente)){
             return MSG_NOMBRE_INVALIDO;
         }
-        if (!fecha.isAfter(LocalDate.now(clock))){
+        if (!esFechaValida(fecha)){
             return MSG_FECHA_INVALIDA;
         }
         return null;
@@ -47,4 +47,9 @@ public class RegistroHabitacionService {
     private boolean esNombreValido(String cliente) {
         return cliente.matches("\\p{L}{4,}");
     }
+
+    private boolean esFechaValida(LocalDate fecha) {
+        return fecha.isAfter(LocalDate.now(clock));
+    }
+
 }
