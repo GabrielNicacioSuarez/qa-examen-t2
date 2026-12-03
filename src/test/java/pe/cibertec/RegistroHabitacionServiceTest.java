@@ -17,4 +17,15 @@ class RegistroHabitacionServiceTest {
 
         assertEquals("Debe ingresar los datos solicitados", resultado);
     }
+
+    @Test
+    void habitacionInvalida_debeMostrarMensajeDeHabitacionValida(){
+        Clock clock = Clock.systemDefaultZone();
+        RegistroHabitacionService service = new RegistroHabitacionService(clock);
+
+        String resultado = service.registrar("450","Gabriel", LocalDate.of(2030, 1 ,1));
+        assertEquals("Ingrese una habitacion valida", resultado);
+    }
+
+
 }
