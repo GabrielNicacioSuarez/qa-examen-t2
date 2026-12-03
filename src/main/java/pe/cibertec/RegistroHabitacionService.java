@@ -9,6 +9,7 @@ public class RegistroHabitacionService {
     static final  String MSG_HABITACION_INVALIDA = "Ingrese una habitacion valida";
     static final  String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
     static final  String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
+    static final  String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
 
     private final Clock clock;
 
@@ -29,7 +30,7 @@ public class RegistroHabitacionService {
         if (!esFechaValida(fecha)){
             return MSG_FECHA_INVALIDA;
         }
-        return null;
+        return MSG_REGISTRO_EXITOSO;
     }
 
     private boolean hayCamposEnBlanco(String habitacion, String cliente, LocalDate fecha) {
