@@ -53,5 +53,14 @@ class RegistroHabitacionServiceTest {
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
 
+    @Test
+    void datosValidos_debeMostrarMensajeDeRegistroExitoso(){
+        Clock clock = mock(Clock.class);
+        when( clock.instant()).thenReturn(Instant.parse("2026-12-03T15:00:00Z"));
+        when(clock.getZone()).thenReturn(ZoneId.of("America/Lima"));
+        RegistroHabitacionService service = new RegistroHabitacionService(clock);
 
+        String resultado = service.registrar("150","Gabriel", LocalDate.of(2026, 12 ,10));
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
 }
