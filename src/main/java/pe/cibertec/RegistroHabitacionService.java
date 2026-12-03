@@ -11,6 +11,9 @@ public class RegistroHabitacionService {
     static final  String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
     static final  String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
 
+    static final  String REGEX_HABITACION = "[123][0-9]{2}";
+    static final  String REGEX_NOMBRE = "\\p{L}{4,}";
+
     private final Clock clock;
 
     public RegistroHabitacionService(Clock clock) {
@@ -30,7 +33,7 @@ public class RegistroHabitacionService {
         if (!esFechaValida(fecha)){
             return MSG_FECHA_INVALIDA;
         }
-        return MSG_REGISTRO_EXITOSO;
+        return MSG_REGISTRO_EXITOSO ;
     }
 
     private boolean hayCamposEnBlanco(String habitacion, String cliente, LocalDate fecha) {
@@ -42,11 +45,11 @@ public class RegistroHabitacionService {
     }
 
     private boolean esHabitacionValida(String habitacion) {
-        return habitacion.matches("[123][0-9]{2}");
+        return habitacion.matches(REGEX_HABITACION);
     }
 
     private boolean esNombreValido(String cliente) {
-        return cliente.matches("\\p{L}{4,}");
+        return cliente.matches(REGEX_NOMBRE);
     }
 
     private boolean esFechaValida(LocalDate fecha) {
