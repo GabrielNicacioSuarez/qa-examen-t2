@@ -6,6 +6,7 @@ import java.time.LocalDate;
 public class RegistroHabitacionService {
 
     static final  String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos solicitados";
+    static final  String MSG_HABITACION_INVALIDA = "Ingrese una habitacion valida";
 
     private final Clock clock;
 
@@ -16,6 +17,9 @@ public class RegistroHabitacionService {
     public String registrar(String habitacion, String cliente, LocalDate fecha) {
         if (hayCamposEnBlanco(habitacion, cliente, fecha)){
             return MSG_DATOS_REQUERIDOS;
+        }
+        if (!habitacion.matches("[123][0-9]]{2}")){
+            return MSG_HABITACION_INVALIDA;
         }
         return null;
     }
