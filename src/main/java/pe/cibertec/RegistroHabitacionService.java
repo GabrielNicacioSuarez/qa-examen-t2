@@ -18,7 +18,7 @@ public class RegistroHabitacionService {
         if (hayCamposEnBlanco(habitacion, cliente, fecha)){
             return MSG_DATOS_REQUERIDOS;
         }
-        if (!habitacion.matches("[123][0-9]]{2}")){
+        if (!esHabitacionValida(habitacion)) {
             return MSG_HABITACION_INVALIDA;
         }
         return null;
@@ -30,5 +30,9 @@ public class RegistroHabitacionService {
 
     private boolean esBlanco(String texto) {
         return texto == null || texto.isBlank();
+    }
+
+    private boolean esHabitacionValida(String habitacion) {
+        return habitacion.matches("[123][0-9]{2}");
     }
 }
